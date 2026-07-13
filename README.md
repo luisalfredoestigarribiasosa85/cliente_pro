@@ -80,8 +80,16 @@ Password: password123
 
 ### ✅ Configuración
 - Editar perfil del negocio
-- Información de suscripción (preparado para dLocal / PagoPar)
+- Información de suscripción y token de API
 - Eliminar cuenta
+
+### ✅ Exportación e Importación
+- Exportar clientes a CSV
+- Importar contactos desde WhatsApp o CSV
+
+### ✅ API REST
+- Endpoints JSON para clientes, recordatorios, plantillas y perfil
+- Autenticación por `Authorization: Bearer <token>` o `X-API-Token`
 
 ### ✅ Multi-tenant
 Cada usuario ve solo sus propios datos (clientes, recordatorios, plantillas).
@@ -121,7 +129,18 @@ Cada usuario ve solo sus propios datos (clientes, recordatorios, plantillas).
 ## Próximos Pasos (Arquitectura Lista)
 
 - [ ] Integración pagos dLocal / PagoPar
-- [ ] Planes de suscripción (Gratuito, Premium)
-- [ ] Exportar clientes a CSV
-- [ ] Importar contactos desde WhatsApp
-- [ ] API REST para integraciones
+- [x] Planes de suscripción (Gratuito, Premium)
+- [x] Exportar clientes a CSV
+- [x] Importar contactos desde WhatsApp
+- [x] API REST para integraciones
+
+## API rápida
+
+1. Copia el token desde `Configuración`.
+2. Usa `Authorization: Bearer <token>` o `X-API-Token: <token>`.
+3. Consulta:
+   - `GET /api/v1/profile`
+   - `GET /api/v1/customers`
+   - `POST /api/v1/customers`
+   - `GET /api/v1/reminders`
+   - `GET /api/v1/message_templates`

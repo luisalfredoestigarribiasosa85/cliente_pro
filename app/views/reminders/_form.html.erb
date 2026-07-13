@@ -22,7 +22,11 @@
 
   <div>
     <%= f.label :remind_at, "Fecha y Hora", class: "block text-sm font-medium text-gray-700 mb-1" %>
-    <%= f.datetime_local_field :remind_at, class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm", required: true %>
+    <%= f.datetime_local_field :remind_at,
+      value: reminder.remind_at&.strftime("%Y-%m-%dT%H:%M"),
+      step: 60,
+      class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm",
+      required: true %>
   </div>
 
   <div class="flex items-center gap-4">

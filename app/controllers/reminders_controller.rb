@@ -9,7 +9,7 @@ class RemindersController < ApplicationController
 
   def new
     @reminder = current_user.reminders.build
-    @reminder.remind_at = Time.current + 1.hour
+    @reminder.remind_at = (Time.zone.now + 1.hour).change(sec: 0)
   end
 
   def edit

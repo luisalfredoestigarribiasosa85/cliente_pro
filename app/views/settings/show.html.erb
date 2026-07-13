@@ -26,6 +26,25 @@
         <%= f.email_field :email, class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm" %>
       </div>
 
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <%= f.label :subscription_plan, "Plan", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.select :subscription_plan, [["Gratuito", "free"], ["Premium", "premium"]], {}, class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm" %>
+        </div>
+        <div>
+          <%= f.label :subscription_status, "Estado", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.select :subscription_status, [["Activo", "active"], ["Pago pendiente", "past_due"], ["Cancelado", "canceled"]], {}, class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm" %>
+        </div>
+        <div>
+          <%= f.label :subscription_provider, "Proveedor de pago", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.select :subscription_provider, [["Sin definir", ""], ["dLocal", "dlocal"], ["PagoPar", "pagopar"]], {}, class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm" %>
+        </div>
+        <div>
+          <%= f.label :subscription_ends_at, "Vence el", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.datetime_local_field :subscription_ends_at, class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm" %>
+        </div>
+      </div>
+
       <div class="flex items-center gap-4">
         <%= f.submit "Guardar Cambios", class: "inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700" %>
       </div>
@@ -39,17 +58,37 @@
       <div class="flex items-center justify-between mb-2">
         <div>
           <p class="text-sm font-medium text-gray-900">Plan Actual</p>
-          <p class="text-xs text-gray-500">Gratuito - Prueba</p>
+          <p class="text-xs text-gray-500"><%= @user.plan_name %></p>
         </div>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Activo</span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= @user.subscription_active? ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>"><%= @user.subscription_status_label %></span>
       </div>
-      <p class="text-xs text-gray-400 mt-2">Próximamente podrás actualizar a un plan premium con más funcionalidades. Pagos vía dLocal / PagoPar.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-600 mt-4">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-gray-400">Proveedor</p>
+          <p><%= @user.subscription_provider.presence || "Pendiente" %></p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-gray-400">Inicio</p>
+          <p><%= @user.subscription_started_at ? l(@user.subscription_started_at.to_date) : "Sin definir" %></p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-gray-400">Vence</p>
+          <p><%= @user.subscription_ends_at ? l(@user.subscription_ends_at.to_date) : "Sin definir" %></p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-gray-400">ID Externo</p>
+          <p class="truncate"><%= @user.external_subscription_id.presence || "Sin definir" %></p>
+        </div>
+      </div>
+      <p class="text-xs text-gray-400 mt-4">La integración con dLocal / PagoPar queda lista para conectar webhooks y activar planes reales.</p>
     </div>
-    <div class="mt-4 border-t border-gray-200 pt-4">
-      <h3 class="text-sm font-medium text-gray-900 mb-2">Métodos de Pago (Próximamente)</h3>
-      <div class="flex items-center gap-3 text-sm text-gray-500">
-        <span class="inline-flex items-center px-2 py-1 bg-gray-100 rounded text-xs">dLocal</span>
-        <span class="inline-flex items-center px-2 py-1 bg-gray-100 rounded text-xs">PagoPar</span>
+    <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+      <div>
+        <h3 class="text-sm font-medium text-gray-900 mb-2">Token de API</h3>
+        <div class="bg-gray-50 rounded-lg p-3 flex items-center justify-between gap-3">
+          <code class="text-xs text-gray-600 break-all"><%= @user.api_token %></code>
+          <%= button_to "Regenerar", regenerate_api_token_settings_path, method: :patch, class: "shrink-0 inline-flex items-center px-3 py-1.5 border border-gray-300 rounded-md text-xs font-medium text-gray-700 bg-white hover:bg-gray-50" %>
+        </div>
       </div>
     </div>
   </div>

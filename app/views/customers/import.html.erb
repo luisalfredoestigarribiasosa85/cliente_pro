@@ -1,0 +1,116 @@
+<% content_for :page_title, "Importar Clientes" %>
+
+<div class="space-y-8">
+  <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 text-white shadow-sm">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.18),transparent_35%)]"></div>
+    <div class="relative p-8 sm:p-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-100/80">Importación rápida</p>
+      <h2 class="mt-2 text-2xl sm:text-3xl font-bold">Traé contactos a ClientePro en segundos</h2>
+      <p class="mt-3 max-w-2xl text-sm sm:text-base text-indigo-100">
+        Pegá contactos desde WhatsApp o cargá un CSV. La importación detecta nombres, teléfonos y algunos campos extra sin que tengas que limpiar todo primero.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <div class="xl:col-span-2 space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
+        <div class="flex items-start gap-4 mb-6">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V3.75m0 0L7.5 8.25M12 3.75l4.5 4.5M4.5 12.75v5.25A2.25 2.25 0 006.75 20.25h10.5a2.25 2.25 0 002.25-2.25v-5.25" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900">Subí tu archivo o pegá contactos</h3>
+            <p class="mt-1 text-sm text-gray-500">
+              Lo ideal es usar una sola fuente por vez: archivo CSV o texto pegado.
+            </p>
+          </div>
+        </div>
+
+        <%= form_with url: import_customers_path, method: :post, multipart: true, class: "space-y-6" do %>
+          <div class="rounded-2xl border border-dashed border-gray-300 bg-gray-50/80 p-5">
+            <p class="block text-sm font-medium text-gray-900 mb-2">Archivo CSV</p>
+            <%= file_field_tag :file, accept: ".csv,text/csv", class: "block w-full text-sm text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-indigo-700" %>
+            <p class="mt-2 text-xs text-gray-500">Acepta archivos `.csv` con o sin encabezado.</p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <%= label_tag :import_source, "Pegar contactos", class: "block text-sm font-medium text-gray-900" %>
+              <span class="text-xs text-gray-400">WhatsApp / texto plano</span>
+            </div>
+            <%= text_area_tag :import_source, nil, rows: 14, class: "block w-full rounded-2xl border-gray-300 bg-white shadow-sm placeholder:text-gray-400 focus:border-indigo-500 focus:ring-indigo-500 text-sm", placeholder: "Ana Pérez\n+595 981 123 4567\n\nJuan Gómez\n+595 982 222 3333\n\nMaría López | +595 983 444 5555" %>
+            <p class="mt-2 text-xs text-gray-500">
+              Si copiás desde WhatsApp, funciona mejor cuando el nombre y el teléfono aparecen en líneas separadas.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+            <%= submit_tag "Importar contactos", class: "inline-flex justify-center items-center rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" %>
+            <%= link_to "Volver a clientes", customers_path, class: "inline-flex justify-center items-center rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50" %>
+          </div>
+        <% end %>
+      </div>
+
+      <% if @import_errors.present? %>
+        <div class="rounded-2xl border border-red-200 bg-red-50 p-6 shadow-sm">
+          <div class="flex items-start gap-3">
+            <div class="flex h-9 w-9 items-center justify-center rounded-full bg-red-100 text-red-600">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9.344 1.656A2.25 2.25 0 0019.5 10.5L14.25 3.75a2.25 2.25 0 00-3.896 0L5.1 10.5a2.25 2.25 0 001.843 3.406h10.114a2.25 2.25 0 001.287-.394z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-red-900">Errores de importación</h3>
+              <ul class="mt-3 space-y-2 text-sm text-red-700 list-disc list-inside">
+                <% @import_errors.each do |error| %>
+                  <li><%= error %></li>
+                <% end %>
+              </ul>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="space-y-6">
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-900">Formatos compatibles</h3>
+        <div class="mt-4 space-y-3 text-sm text-gray-600">
+          <div class="rounded-xl bg-gray-50 px-4 py-3">
+            <code class="text-xs font-medium text-gray-900">Nombre, Teléfono</code>
+          </div>
+          <div class="rounded-xl bg-gray-50 px-4 py-3">
+            <code class="text-xs font-medium text-gray-900">Nombre - Teléfono</code>
+          </div>
+          <div class="rounded-xl bg-gray-50 px-4 py-3">
+            <code class="text-xs font-medium text-gray-900">Teléfono | Nombre</code>
+          </div>
+          <div class="rounded-xl bg-gray-50 px-4 py-3">
+            <code class="text-xs font-medium text-gray-900">CSV con name, phone, status...</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-900">Consejos</h3>
+        <ul class="mt-4 space-y-3 text-sm text-gray-600">
+          <li class="flex gap-3">
+            <span class="mt-1 h-2 w-2 rounded-full bg-indigo-500"></span>
+            Si pegás contactos desde WhatsApp, probá con un contacto por bloque.
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1 h-2 w-2 rounded-full bg-indigo-500"></span>
+            El importador intenta detectar teléfonos aunque vengan con espacios o símbolos.
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1 h-2 w-2 rounded-full bg-indigo-500"></span>
+            Si un cliente ya existe por teléfono, se actualiza en lugar de duplicarse.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

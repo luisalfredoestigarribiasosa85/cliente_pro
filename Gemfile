@@ -55,6 +55,7 @@ group :development do
   gem "web-console"
 end
 
-gem 'devise'
-gem 'tailwindcss-rails'
-gem 'faker'
+gem "devise"
+gem "tailwindcss-rails"
+gem "faker"
+gem "csv"

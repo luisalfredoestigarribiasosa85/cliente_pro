@@ -1,0 +1,136 @@
+es:
+  datetime:
+    distance_in_words:
+      half_a_minute: "medio minuto"
+      less_than_x_seconds:
+        one: "menos de 1 segundo"
+        other: "menos de %{count} segundos"
+      x_seconds:
+        one: "1 segundo"
+        other: "%{count} segundos"
+      less_than_x_minutes:
+        one: "menos de 1 minuto"
+        other: "menos de %{count} minutos"
+      x_minutes:
+        one: "1 minuto"
+        other: "%{count} minutos"
+      about_x_hours:
+        one: "casi 1 hora"
+        other: "casi %{count} horas"
+      x_days:
+        one: "1 día"
+        other: "%{count} días"
+      about_x_months:
+        one: "casi 1 mes"
+        other: "casi %{count} meses"
+      x_months:
+        one: "1 mes"
+        other: "%{count} meses"
+      about_x_years:
+        one: "casi 1 año"
+        other: "casi %{count} años"
+      over_x_years:
+        one: "más de 1 año"
+        other: "más de %{count} años"
+      almost_x_years:
+        one: "casi 1 año"
+        other: "casi %{count} años"
+    prompts:
+      second: "Segundo"
+      minute: "Minuto"
+      hour: "Hora"
+      day: "Día"
+      month: "Mes"
+      year: "Año"
+  date:
+    month_names:
+      - ~
+      - enero
+      - febrero
+      - marzo
+      - abril
+      - mayo
+      - junio
+      - julio
+      - agosto
+      - septiembre
+      - octubre
+      - noviembre
+      - diciembre
+    abbr_month_names:
+      - ~
+      - ene
+      - feb
+      - mar
+      - abr
+      - may
+      - jun
+      - jul
+      - ago
+      - sep
+      - oct
+      - nov
+      - dic
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d %b"
+      long: "%d de %B de %Y"
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d %b %H:%M"
+      long: "%d de %B de %Y %H:%M"
+  activerecord:
+    models:
+      user: "Usuario"
+    attributes:
+      user:
+        email: "Correo electrónico"
+        password: "Contraseña"
+        password_confirmation: "Confirmación de contraseña"
+        name: "Nombre"
+  devise:
+    sessions:
+      signed_in: "Has iniciado sesión correctamente."
+      signed_out: "Has cerrado sesión correctamente."
+      new:
+        sign_in: "Iniciar sesión"
+        email: "Correo electrónico"
+        password: "Contraseña"
+        remember_me: "Recuérdame"
+        forgot_password: "¿Olvidaste tu contraseña?"
+    registrations:
+      signed_up: "Te has registrado correctamente."
+      sign_up: "Regístrate"
+      edit: "Editar cuenta"
+      cancel: "Cancelar mi cuenta"
+    passwords:
+      send_instructions: "Se han enviado las instrucciones por correo electrónico."
+      updated: "Tu contraseña ha sido cambiada."
+  errors:
+    messages:
+      invalid: "no es válido"
+      blank: "no puede estar en blanco"
+      too_short: "es demasiado corto (mínimo %{count} caracteres)"
+      too_long: "es demasiado largo (máximo %{count} caracteres)"
+      confirmation: "no coincide con la confirmación"
+  views:
+    sessions:
+      title: "Iniciar sesión"
+      email_label: "Correo electrónico"
+      password_label: "Contraseña"
+      remember_me: "Recuérdame"
+      submit: "Entrar"
+      forgot_password: "¿Olvidaste tu contraseña?"
+    registrations:
+      title: "Registro"
+      submit: "Crear cuenta"
+    shared:
+      welcome: "Bienvenido"
+      logout: "Cerrar sesión"
+      login: "Iniciar sesión"
+      sign_up: "Registrarse"
+  navigation:
+    home: "Inicio"
+    profile: "Perfil"
+    settings: "Configuración"
