@@ -60,11 +60,11 @@
         </div>
 
         <!-- Quick Message Templates -->
-        <% if current_user.message_templates.any? %>
+        <% if current_organization.message_templates.any? %>
           <div class="mt-4" data-controller="clipboard" data-clipboard-text-value="">
             <h4 class="text-sm font-medium text-gray-700 mb-2">Enviar desde plantilla:</h4>
             <div class="space-y-2">
-              <% current_user.message_templates.each do |template| %>
+              <% current_organization.message_templates.each do |template| %>
                 <div class="flex items-center gap-2">
                   <button data-action="click->clipboard#copy" data-clipboard-text-value="<%= template.content.gsub('{{nombre}}', @customer.name).gsub('{{telefono}}', @customer.phone) %>" class="inline-flex items-center px-3 py-1.5 border border-gray-200 rounded-md text-xs font-medium text-gray-700 bg-white hover:bg-gray-50 hover:text-indigo-600">
                     <%= template.title %>

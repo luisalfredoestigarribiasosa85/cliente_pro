@@ -27,6 +27,10 @@ Rails.application.routes.draw do
     patch :regenerate_api_token
   end
   resources :message_templates
+  resources :memberships, only: [:update, :destroy]
+  resources :invitations, only: [:show, :create, :destroy], param: :token do
+    post :accept, on: :member
+  end
 
   namespace :api do
     namespace :v1 do

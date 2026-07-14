@@ -1,0 +1,11 @@
+<div style="font-family: Arial, sans-serif; color: #111827;">
+  <h1 style="font-size: 20px;">Te invitaron a <%= @organization.name %></h1>
+  <p>Hola, te compartimos una invitación para unirte al equipo de <strong><%= @organization.name %></strong>.</p>
+  <p>Rol asignado: <strong><%= @invitation.role_label %></strong></p>
+  <p>
+    <a href="<%= invitation_url(token: @invitation.token) %>" style="display:inline-block;padding:10px 16px;background:#4f46e5;color:white;text-decoration:none;border-radius:8px;">
+      Ver invitación
+    </a>
+  </p>
+  <p style="font-size: 12px; color: #6b7280;">Si no esperabas este correo, puedes ignorarlo.</p>
+</div>

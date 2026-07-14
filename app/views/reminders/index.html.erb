@@ -87,10 +87,10 @@
 </div>
 
 <!-- Completed Reminders -->
-<% if current_user.reminders.completed.any? %>
+<% if current_organization.reminders.completed.any? %>
   <div class="bg-white rounded-xl border border-gray-200 mt-6">
     <div class="px-6 py-4 border-b border-gray-200">
-      <h3 class="text-sm font-semibold text-gray-900">Completados (<%= current_user.reminders.completed.count %>)</h3>
+      <h3 class="text-sm font-semibold text-gray-900">Completados (<%= current_organization.reminders.completed.count %>)</h3>
     </div>
     <div class="overflow-x-auto">
       <table class="min-w-full divide-y divide-gray-200">
@@ -102,7 +102,7 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200">
-          <% current_user.reminders.completed.recent.limit(10).each do |reminder| %>
+          <% current_organization.reminders.completed.recent.limit(10).each do |reminder| %>
             <tr class="hover:bg-gray-50">
               <td class="px-6 py-4 text-sm text-gray-500 line-through"><%= reminder.message %></td>
               <td class="px-6 py-4 text-sm text-gray-500"><%= reminder.customer.name %></td>

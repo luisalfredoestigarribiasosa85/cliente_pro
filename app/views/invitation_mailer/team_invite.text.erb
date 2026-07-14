@@ -1,0 +1,5 @@
+Te invitaron a <%= @organization.name %>
+
+Rol asignado: <%= @invitation.role_label %>
+
+Ver invitación: <%= invitation_url(token: @invitation.token) %>

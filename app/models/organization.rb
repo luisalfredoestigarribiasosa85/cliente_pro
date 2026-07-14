@@ -7,6 +7,7 @@ class Organization < ApplicationRecord
   has_many :customers, dependent: :destroy
   has_many :reminders, dependent: :destroy
   has_many :message_templates, dependent: :destroy
+  has_many :invitations, dependent: :destroy
 
   validates :name, presence: true
   validates :slug, presence: true, uniqueness: true

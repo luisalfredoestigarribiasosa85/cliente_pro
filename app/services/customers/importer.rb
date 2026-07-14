@@ -7,6 +7,7 @@ module Customers
     PHONE_REGEX = /(\+?\d[\d\s().-]{6,}\d)/
 
     def initialize(user, source)
+      @organization = user.organization
       @user = user
       @source = source.to_s
     end
@@ -22,9 +23,9 @@ module Customers
           next
         end
 
-        customer = @user.customers.find_or_initialize_by(phone: attributes[:phone])
+        customer = @organization.customers.find_or_initialize_by(phone: attributes[:phone])
         created = customer.new_record?
-        customer.assign_attributes(attributes.except(:phone).merge(phone: attributes[:phone]))
+        customer.assign_attributes(attributes.except(:phone).merge(phone: attributes[:phone], user: @user))
 
         if customer.save
           created ? result.created += 1 : result.updated += 1

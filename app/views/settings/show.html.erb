@@ -51,6 +51,101 @@
     <% end %>
   </div>
 
+  <!-- Team Settings -->
+  <div class="bg-white rounded-xl border border-gray-200 p-6">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-lg font-semibold text-gray-900">Equipo</h2>
+        <p class="text-sm text-gray-500">Miembros que comparten esta organización.</p>
+      </div>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
+        <%= pluralize(@memberships.count, "miembro") %>
+      </span>
+    </div>
+
+    <div class="overflow-hidden border border-gray-200 rounded-lg">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Usuario</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rol</th>
+            <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 bg-white">
+          <% @memberships.each do |membership| %>
+            <tr>
+              <td class="px-4 py-4">
+                <div class="text-sm font-medium text-gray-900"><%= membership.user.email %></div>
+                <div class="text-xs text-gray-500"><%= membership.user.business_name %></div>
+              </td>
+              <td class="px-4 py-4">
+                <% if membership.user_id == current_user.id %>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                    <%= membership.role_label %>
+                  </span>
+                <% elsif can_manage_team? %>
+                  <%= form_with model: membership, url: membership_path(membership), method: :patch, class: "flex items-center gap-2" do |f| %>
+                    <%= f.select :role, Membership.roles.keys.map { |role| [Membership.new(role: role).role_label, role] }, {}, class: "block rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm" %>
+                    <%= f.submit "Guardar", class: "inline-flex items-center px-3 py-1.5 border border-transparent rounded-md text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700" %>
+                  <% end %>
+                <% else %>
+                  <span class="text-sm text-gray-600"><%= membership.role_label %></span>
+                <% end %>
+              </td>
+              <td class="px-4 py-4 text-right">
+                <% if can_manage_team? && membership.user_id != current_user.id %>
+                  <%= button_to "Quitar", membership_path(membership), method: :delete, data: { turbo_confirm: "¿Quitar este miembro del equipo?" }, class: "inline-flex items-center px-3 py-1.5 border border-red-200 rounded-md text-xs font-medium text-red-700 bg-white hover:bg-red-50" %>
+                <% else %>
+                  <span class="text-xs text-gray-400">—</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if can_manage_team? %>
+      <div class="mt-6 border-t border-gray-200 pt-6">
+        <h3 class="text-sm font-semibold text-gray-900 mb-4">Invitar miembro</h3>
+        <%= form_with model: Invitation.new, url: invitations_path, class: "grid grid-cols-1 sm:grid-cols-3 gap-3" do |f| %>
+          <div class="sm:col-span-2">
+            <%= f.email_field :email, placeholder: "correo@ejemplo.com", class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm", required: true %>
+          </div>
+          <div>
+            <%= f.select :role, Membership.roles.keys.map { |role| [Membership.new(role: role).role_label, role] }, {}, class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm" %>
+          </div>
+          <div class="sm:col-span-3">
+            <%= f.submit "Enviar invitación", class: "inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700" %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @invitations.any? %>
+    <div class="bg-white rounded-xl border border-gray-200 p-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4">Invitaciones pendientes</h2>
+      <div class="space-y-3">
+        <% @invitations.each do |invitation| %>
+          <div class="flex items-center justify-between rounded-lg border border-gray-200 p-4">
+            <div>
+              <p class="text-sm font-medium text-gray-900"><%= invitation.email %></p>
+              <p class="text-xs text-gray-500">
+                Rol: <%= invitation.role_label %> · Enviada por <%= invitation.invited_by.email %>
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <%= link_to "Ver enlace", invitation_path(token: invitation.token), class: "text-xs text-indigo-600 hover:text-indigo-500" %>
+              <%= button_to "Cancelar", invitation_path(token: invitation.token), method: :delete, data: { turbo_confirm: "¿Cancelar esta invitación?" }, class: "inline-flex items-center px-3 py-1.5 border border-red-200 rounded-md text-xs font-medium text-red-700 bg-white hover:bg-red-50" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
   <!-- Subscription Info -->
   <div class="bg-white rounded-xl border border-gray-200 p-6">
     <h2 class="text-lg font-semibold text-gray-900 mb-4">Suscripción</h2>

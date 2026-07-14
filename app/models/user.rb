@@ -10,6 +10,7 @@ class User < ApplicationRecord
   has_many :customers, dependent: :destroy
   has_many :reminders, dependent: :destroy
   has_many :message_templates, dependent: :destroy
+  has_many :sent_invitations, class_name: "Invitation", foreign_key: :invited_by_id, dependent: :nullify
 
   validates :business_name, presence: true
 
@@ -43,12 +44,23 @@ class User < ApplicationRecord
   def ensure_primary_organization!
     return organization if organization.present?
 
+    invite =
+      if Current.invite_token.present?
+        Invitation.pending.find_by(token: Current.invite_token)
+      else
+        Invitation.pending.find_by(email: email)
+      end
+
+    if invite&.email&.casecmp?(email) && invite.accept!(self)
+      return organization
+    end
+
     organization_record = Organization.create!(name: business_name)
     Membership.create!(user: self, organization: organization_record, role: :owner)
     organization_record
   end
 
   def sync_organization_name
-    organization&.update(name: business_name)
+    organization&.update(name: business_name) if membership&.role_owner?
   end
 end

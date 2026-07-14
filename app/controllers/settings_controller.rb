@@ -1,6 +1,9 @@
 class SettingsController < ApplicationController
   def show
     @user = current_user
+    @organization = current_organization
+    @memberships = @organization.memberships.includes(:user).order(created_at: :asc)
+    @invitations = @organization.invitations.pending.recent.includes(:invited_by)
   end
 
   def update

@@ -9,7 +9,13 @@
         Inicia sesión en tu cuenta
       </p>
     </div>
-    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "mt-8 space-y-6" }) do |f| %>
+    <%= form_for(resource, as: resource_name, url: params[:invite_token].present? ? session_path(resource_name, invite_token: params[:invite_token]) : session_path(resource_name), html: { class: "mt-8 space-y-6" }) do |f| %>
+      <% if params[:invite_token].present? %>
+        <%= hidden_field_tag :invite_token, params[:invite_token] %>
+        <div class="rounded-md bg-indigo-50 border border-indigo-200 p-3 text-sm text-indigo-800">
+          Inicia sesión para continuar con la invitación pendiente.
+        </div>
+      <% end %>
       <div class="rounded-md shadow-sm -space-y-px">
         <div>
           <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "Correo electrónico", class: "appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %>

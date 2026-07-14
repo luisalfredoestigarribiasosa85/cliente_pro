@@ -2,13 +2,13 @@ class RemindersController < ApplicationController
   before_action :set_reminder, only: %i[edit update destroy toggle_done]
 
   def index
-    @reminders = current_user.reminders.recent
-    @pending_reminders = current_user.reminders.pending.upcoming
-    @overdue_reminders = current_user.reminders.overdue
+    @reminders = current_organization.reminders.recent
+    @pending_reminders = current_organization.reminders.pending.upcoming
+    @overdue_reminders = current_organization.reminders.overdue
   end
 
   def new
-    @reminder = current_user.reminders.build
+    @reminder = current_organization.reminders.build(user: current_user)
     @reminder.remind_at = (Time.zone.now + 1.hour).change(sec: 0)
   end
 
@@ -16,7 +16,7 @@ class RemindersController < ApplicationController
   end
 
   def create
-    @reminder = current_user.reminders.build(reminder_params)
+    @reminder = current_organization.reminders.build(reminder_params.merge(user: current_user))
 
     if @reminder.save
       redirect_to reminders_path, notice: "Recordatorio creado exitosamente."
@@ -46,7 +46,7 @@ class RemindersController < ApplicationController
   private
 
   def set_reminder
-    @reminder = current_user.reminders.find(params[:id])
+    @reminder = current_organization.reminders.find(params[:id])
   end
 
   def reminder_params

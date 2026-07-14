@@ -10,14 +10,14 @@ class CustomersController < ApplicationController
   end
 
   def new
-    @customer = current_user.customers.build
+    @customer = current_organization.customers.build
   end
 
   def edit
   end
 
   def create
-    @customer = current_user.customers.build(customer_params)
+    @customer = current_organization.customers.build(customer_params.merge(user: current_user))
 
     if @customer.save
       redirect_to @customer, notice: "Cliente creado exitosamente."
@@ -67,11 +67,11 @@ class CustomersController < ApplicationController
   private
 
   def set_customer
-    @customer = current_user.customers.find(params[:id])
+    @customer = current_organization.customers.find(params[:id])
   end
 
   def filtered_customers
-    current_user.customers
+    current_organization.customers
       .search_by(params[:query])
       .by_status(params[:status])
       .recent

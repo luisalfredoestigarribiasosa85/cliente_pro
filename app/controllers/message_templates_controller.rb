@@ -2,18 +2,18 @@ class MessageTemplatesController < ApplicationController
   before_action :set_template, only: %i[edit update destroy]
 
   def index
-    @templates = current_user.message_templates.recent
+    @templates = current_organization.message_templates.recent
   end
 
   def new
-    @template = current_user.message_templates.build
+    @template = current_organization.message_templates.build(user: current_user)
   end
 
   def edit
   end
 
   def create
-    @template = current_user.message_templates.build(template_params)
+    @template = current_organization.message_templates.build(template_params.merge(user: current_user))
 
     if @template.save
       redirect_to message_templates_path, notice: "Plantilla creada exitosamente."
@@ -38,7 +38,7 @@ class MessageTemplatesController < ApplicationController
   private
 
   def set_template
-    @template = current_user.message_templates.find(params[:id])
+    @template = current_organization.message_templates.find(params[:id])
   end
 
   def template_params
